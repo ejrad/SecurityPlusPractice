@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #1e282c;
+  --bg-deep: #161f23;
+  --surface: #273338;
+  --surface-subtle: #212c31;
+  --brand: #2b5748;
+  --border: #618764;
+  --border-soft: rgba(97, 135, 100, 0.25);
+  --ink: #f2f6ee;
+  --ink-soft: #c5d3b4;
+  --accent: #9cb080;
+  --accent-hover: #afc295;
+  --danger: #e07a7a;
+  --warning: #e3c16f;
+  --success: #8fd19e;
+}
+
+[data-theme="light"] {
+  --bg: #f4f7f1;
+  --bg-deep: #e8efe2;
+  --surface: #ffffff;
+  --surface-subtle: #eef3ea;
+  --brand: #2b5748;
+  --border: #618764;
+  --border-soft: rgba(43, 87, 72, 0.18);
+  --ink: #1a2327;
+  --ink-soft: #43554e;
+  --accent: #2b5748;
+  --accent-hover: #23473b;
+  --danger: #b83b3b;
+  --warning: #9a6e14;
+  --success: #1f6e3d;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface);
+    border: 2px solid var(--bg-deep);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--ink);
+    background-color: var(--bg);
+    font-family: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg-deep);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+
+.card-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
